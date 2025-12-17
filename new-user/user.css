@@ -1,0 +1,332 @@
+/* ========================================
+   VARIABLES GLOBALES (MANTENIMIENTO PRO)
+   ======================================== */
+:root {
+  --vista-blue-1: #4eb5e5;
+  --vista-blue-2: #1e5799;
+  --glass-dark: rgba(0, 0, 0, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --text-light: #ffffff;
+  --text-muted: #cccccc;
+}
+
+/* ========================================
+   RESET GENERAL
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   PANTALLA DE CARGA
+   ======================================== */
+.pantalla-carga {
+  position: fixed;
+  inset: 0;
+  background: #000 url(imagenes/carga.jpg) center / cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeOut 2s ease-in-out 3s forwards;
+  will-change: opacity;
+}
+
+/* Spinner */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-top: 300px;
+}
+
+/* ========================================
+   ESCRITORIO
+   ======================================== */
+.escritorio {
+  width: 100vw;
+  height: 100vh;
+  background: url(../imagenes/Gemini_Generated_Image_yd4v0ayd4v0ayd4v.png) center / cover no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ========================================
+   ICONOS DEL ESCRITORIO
+   ======================================== */
+.escritorio-iconos {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.icono {
+  width: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-light);
+  text-decoration: none;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  text-shadow: 1px 1px 2px rgba(0,0,0,.8);
+  border-radius: 5px;
+}
+
+.icono:hover {
+  background: rgba(255,255,255,.2);
+}
+
+.icono-imagen {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 5px;
+}
+
+.icono-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.icono-nombre {
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ========================================
+   BARRA DE TAREAS
+   ======================================== */
+.barra-tareas {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: rgba(0,0,0,.7);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  border-top: 1px solid rgba(255,255,255,.2);
+}
+
+/* ========================================
+   BOTÓN DE INICIO
+   ======================================== */
+.boton-inicio {
+  width: 54px;
+  height: 30px;
+  background: linear-gradient(to bottom, var(--vista-blue-1), var(--vista-blue-2));
+  border: 1px solid var(--glass-border);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+
+.boton-inicio img {
+  width: 24px;
+  height: 24px;
+}
+
+.boton-inicio:hover {
+  transform: scale(1.05);
+}
+
+.boton-inicio:active {
+  transform: scale(0.95);
+}
+
+/* ========================================
+   RELOJ BARRA DE TAREAS
+   ======================================== */
+.reloj {
+  color: #fff;
+  font-size: 12px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* ========================================
+   MENÚ DE INICIO
+   ======================================== */
+.menu-inicio {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  width: 300px;
+  background: rgba(0,0,0,.85);
+  border: 1px solid rgba(255,255,255,.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: opacity .3s, transform .3s;
+}
+
+.boton-inicio:hover + .menu-inicio,
+.menu-inicio:hover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.menu-contenido {
+  padding: 15px;
+}
+
+.menu-titulo {
+  color: #fff;
+  font-size: 14px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  border-radius: 4px;
+}
+
+.menu-item:hover {
+  background: rgba(255,255,255,.15);
+}
+
+.menu-item img {
+  width: 24px;
+  height: 24px;
+}
+
+/* ========================================
+   SIDEBAR DE GADGETS
+   ======================================== */
+.sidebar-gadgets {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 1000;
+}
+
+.gadget {
+  background: var(--glass-dark);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.5);
+  overflow: hidden;
+}
+
+.gadget-header {
+  background: linear-gradient(to bottom, var(--vista-blue-1), var(--vista-blue-2));
+  color: #fff;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.gadget-close {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.gadget-content {
+  padding: 15px;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* ========================================
+   GADGET RELOJ
+   ======================================== */
+.reloj-digital {
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  color: var(--vista-blue-1);
+  margin-bottom: 8px;
+}
+
+.fecha-actual {
+  font-size: 12px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ========================================
+   GADGET CALENDARIO
+   ======================================== */
+.calendario-mes {
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+  color: var(--vista-blue-1);
+}
+
+.calendario-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.dia-semana {
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+  color: var(--vista-blue-1);
+}
+
+.dia {
+  font-size: 11px;
+  text-align: center;
+  padding: 4px 2px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.dia:hover {
+  background: rgba(78,181,229,.3);
+}
+
+.dia.hoy {
+  background: var(--vista-blue-1);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* ========================================
+   ANIMACIONES
+   ======================================== */
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
