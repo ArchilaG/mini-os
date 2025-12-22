@@ -1,0 +1,147 @@
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilos generales */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #EAF2FC;
+    color: #1a1a1a;
+}
+
+/* Barra superior */
+nav {
+    width: 100%;
+    height: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    background-color: #dae4f0;
+}
+
+/* Iconos de ventana */
+.logos-closet {
+    display: flex;
+    gap: 6px;
+}
+
+.logos-closet svg {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+.bi-x-lg:hover{
+    background-color: rgb(195, 34, 34);
+    color: #fff;
+}
+
+/* Header */
+header {
+    width: 100%;
+    min-height: 50px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+/* Menú del header */
+header ul {
+    display: flex;
+    gap: 20px;
+}
+
+header li {
+    list-style: none;
+    cursor: pointer;
+}
+header button{
+    background-color: #a2bff0;
+    border: none;
+    padding: 10px;
+}
+/* Contenido principal */
+.main-music {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 10px;
+}
+
+/* Sidebar */
+.section-list {
+    width: 200px;
+    font-size: 14px;
+}
+
+.section-list ul {
+    margin: 10px 0;
+}
+
+.section-list li {
+    list-style: none;
+    margin: 6px 0;
+    cursor: pointer;
+}
+
+/* Área de música */
+.section-music {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.section-music audio {
+    width: 100%;
+    margin-top: 2%;
+}
+
+/* Tarjeta de álbum */
+.collection {
+    width: 200px;
+    height: 250px;
+    padding: 10px;
+    background-color: #f5f8fd;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Imagen del álbum */
+.imagen img{
+    width: 180px;
+    height: 150px;
+    border-radius: 10px;
+}
+
+/* Texto de álbum */
+.collection h3 {
+    font-size: 14px;
+    text-align: center;
+}
+
+.collection p {
+    font-size: 12px;
+    color: #555;
+}
+@media (max-width: 768px) {
+    audio {
+        position: fixed;
+        top: 91%;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+    }
+    header ul{
+        display: none;
+    }
+
+}
